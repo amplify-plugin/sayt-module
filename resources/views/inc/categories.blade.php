@@ -8,7 +8,7 @@
         <div class="widget-body">
             <p class="widget-body-heading">
                 {!! $category->getName()  !!}
-                @if($displayProductCount)
+                @if($displayProductCount && $category->getProductCount() >= 0)
                     <span class="text-muted">
                         ({{ $category->getProductCount() }})
                 </span>

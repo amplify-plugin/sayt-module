@@ -10,12 +10,12 @@
                              style="object-fit: contain; width: 100%; height: 100%"/>
                     </div>
                     <div class="card-body p-0 mt-2" data-toggle="tooltip" data-placement="top"
-                         title="{!! $subCategory->getName() !!}<strong> @if($displayProductCount)({{ $subCategory->getProductCount() }})@endif</strong>"
+                         title="{!! $subCategory->getName() !!}<strong> @if($displayProductCount && $subCategory->getProductCount() >= 0)({{ $subCategory->getProductCount() }})@endif</strong>"
                          data-html="true">
                         <p class="mb-0"
                            style="display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient:vertical; overflow: hidden; ">
                             {!! $subCategory->getName() !!}
-                            @if($displayProductCount)
+                            @if($displayProductCount && $category->getProductCount() >= 0)
                                 <span class="text-muted">
                                             ({{ $category->getProductCount() }})
                                         </span>

@@ -54,8 +54,11 @@
                                         <i class="icon-arrow-right mr-1"
                                            style="font-size: 1rem; font-weight: bolder"></i>
                                         {!! $category->getName()  !!}
-                                        <span
-                                            class="ml-1 product-counter">({{ $category->getProductCount() }})</span>
+                                        @if($category->getProductCount() >= 0)
+                                            <span
+                                                class="ml-1 product-counter">({{ $category->getProductCount() }})
+                                            </span>
+                                        @endif
                                     </a>
                                 </li>
                             @endforeach
@@ -76,8 +79,11 @@
                                 <i class="icon-arrow-right mr-1" style="font-size: 1rem; font-weight: bolder"></i>
                                 <a href="{{ frontendShopURL([$category->getSEOPath(), ...$extraQuery]) }}">
                                     {!! $category->getName()  !!}
-                                    <span
-                                        class="ml-1 product-counter">({{ $category->getProductCount() }})</span>
+                                    @if($category->getProductCount() >= 0)
+                                        <span
+                                            class="ml-1 product-counter">({{ $category->getProductCount() }})
+                                        </span>
+                                    @endif
                                 </a>
                             </li>
                         @endforeach
