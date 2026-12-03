@@ -3,7 +3,7 @@
         {!! $category->getName() !!}
     </a>
 
-    @if($displayProductCount)
+    @if($displayProductCount && $category->getProductCount() >= 0)
         <span>({{ $category->getProductCount() }})</span>
     @endif
 

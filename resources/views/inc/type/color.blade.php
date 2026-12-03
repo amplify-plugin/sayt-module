@@ -10,12 +10,16 @@
                     @if($initAttrValue->isDisplayAsLink())
                         <a href="{{ frontendShopURL([$initAttrValue->getSEOPath(), ...$extraQuery]) }}">
                             {{ $initAttrValue->getDisplayName() }}
-                            <span class="ml-1 product-counter">({{$initAttrValue->getProductCount()}})</span>
+                            @if($initAttrValue->getProductCount() >= 0)
+                                <span class="ml-1 product-counter">({{$initAttrValue->getProductCount()}})</span>
+                            @endif
                         </a>
                     @else
                         <p>
                             {{ $initAttrValue->getDisplayName() }}
-                            <span class="ml-1 product-counter">({{$initAttrValue->getProductCount()}})</span>
+                            @if($initAttrValue->getProductCount() >= 0)
+                                <span class="ml-1 product-counter">({{$initAttrValue->getProductCount()}})</span>
+                            @endif
                         </p>
                     @endif
                 </li>
@@ -40,12 +44,16 @@
                     @if($fullAttrValue->isDisplayAsLink())
                         <a href="{{ frontendShopURL([$fullAttrValue->getSEOPath(), ...$extraQuery]) }}">
                             {{ $fullAttrValue->getDisplayName() }}
-                            <span class="ml-1 product-counter">({{$fullAttrValue->getProductCount()}})</span>
+                            @if($fullAttrValue->getProductCount() >= 0)
+                                <span class="ml-1 product-counter">({{$fullAttrValue->getProductCount()}})</span>
+                            @endif
                         </a>
                     @else
                         <p class="mb-0">
                             {{ $fullAttrValue->getDisplayName() }}
-                            <span class="ml-1 product-counter">({{$fullAttrValue->getProductCount()}})</span>
+                            @if($fullAttrValue->getProductCount() >= 0)
+                                <span class="ml-1 product-counter">({{$fullAttrValue->getProductCount()}})</span>
+                            @endif
                         </p>
                     @endif
                 </li>

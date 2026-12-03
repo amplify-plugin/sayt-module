@@ -2,7 +2,7 @@
     <a href="{{ $redirectPage($category) }}">
         {!! $category->getName() !!}
     </a>
-    @if($displayProductCount)
+    @if($displayProductCount && $category->getProductCount() >= 0)
         <span class="text-muted">({{ $category->getProductCount() }})</span>
     @endif
 </li>

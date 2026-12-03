@@ -44,7 +44,7 @@
                                     <a href="{{ frontendShopURL($entry->getSEOPath()) }}" class="text-decoration-none">
                                         {{ $entry->getValue()?->attributeValue ?? 'N/A' }}
                                     </a>
-                                    @if($showProductCount)
+                                    @if($showProductCount && $entry->getProductCount() >= 0)
                                         <span class="text-muted">
                                             ({{ $entry->getProductCount() }})
                                         </span>
