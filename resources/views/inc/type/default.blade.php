@@ -15,7 +15,9 @@
                         @checked($initAttrValue->isSelected())/>
                     <a href="{{ frontendShopURL([$initAttrValue->getSEOPath(), ...$extraQuery]) }}">
                         {{ $initAttrValue->getDisplayName() }}
-                        <span class="ml-1 product-counter">({{$initAttrValue->getProductCount()}})</span>
+                        @if($initAttrValue->getProductCount() >= 0)
+                            <span class="ml-1 product-counter">({{$initAttrValue->getProductCount()}})</span>
+                        @endif
                     </a>
                 </li>
             @endforeach
@@ -38,7 +40,9 @@
                         @checked($fullAttrValue->isSelected())/>
                     <a href="{{ frontendShopURL([$fullAttrValue->getSEOPath(), ...$extraQuery]) }}">
                         {{ $fullAttrValue->getDisplayName() }}
-                        <span class="ml-1 product-counter">({{$fullAttrValue->getProductCount()}})</span>
+                        @if($fullAttrValue->getProductCount() >= 0)
+                            <span class="ml-1 product-counter">({{$fullAttrValue->getProductCount()}})</span>
+                        @endif
                     </a>
                 </li>
             @endforeach
