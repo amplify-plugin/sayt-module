@@ -45,7 +45,7 @@ class RemoteEasyAsk implements IRemoteEasyAsk
         return $this->m_options;
     }
 
-    private function setDefaultOptions(): void
+    public function setDefaultOptions(): void
     {
         $this->setOptions(
             $this->getOptions()
@@ -240,21 +240,43 @@ class RemoteEasyAsk implements IRemoteEasyAsk
      */
     public function urlPost($url = null): RemoteResults
     {
+        // Populate customer options BEFORE anything is baked into the URL,
+        // so eap_CustomerID / eap_custNum / eap_custShipTo / eap_curWhsId /
+        // eap_altWhsIds / eap_loginId reflect the current session.
         $this->setDefaultOptions();
 
-        $this->url = $url ? Url::fromString($url) : $this->url;
+        // Rebuild the base params from the freshly populated options.
+        // Note: formBaseURL() re-assigns $this->url, so the action params
+        // built by the user*() methods must be captured from the previously
+        // built URL BEFORE formBaseURL() is called.
+        $priorUrl = $this->url;
 
-        $queryParams = $this->url->getAllQueryParameters();
+        $baseParams = $this->formBaseURL()->getAllQueryParameters();
+        $baseKeys = array_keys($baseParams);
+
+        $sourceUrl = $url !== null ? Url::fromString($url) : $priorUrl;
+
+        // Keep only the action portion (RequestAction / CatPath / RequestData /
+        // AttribSel / currentpage); the base params baked into a pre-built URL
+        // come from empty options and must be replaced by the fresh ones.
+        $actionParams = [];
+        foreach ($sourceUrl->getAllQueryParameters() as $actionKey => $actionValue) {
+            if (! in_array($actionKey, $baseKeys, true)) {
+                $actionParams[$actionKey] = $actionValue;
+            }
+        }
+
+        $queryParams = array_merge($baseParams, $actionParams);
 
         $queryParams = $this->injectDefaultScopes($queryParams);
 
         $filteredQuery = collect($queryParams)->filter(fn($value) => !empty($value))->toArray();
 
-        $url = $this->url->withoutQueryParameters()->withQueryParameters($filteredQuery);
+        $this->url = $this->url->withoutQueryParameters()->withQueryParameters($filteredQuery);
 
         $res = new RemoteResults;
 
-        $res->load($url);
+        $res->load($this->url);
 
         return $res;
     }

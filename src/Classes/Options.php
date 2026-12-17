@@ -273,7 +273,7 @@ class Options implements IOptions
 
     public function getCurrentWarehouse()
     {
-        return $this->m_cusShipTo;
+        return $this->m_curWhsId;
     }
 
     public function setCurrentWarehouse($val)

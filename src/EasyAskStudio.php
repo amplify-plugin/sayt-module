@@ -220,6 +220,10 @@ class EasyAskStudio
 
         $this->easyAsk->setOptions($options);
 
+        // This path never passes through urlPost(), so customer options
+        // must be populated before userSearch() builds the URL.
+        $this->easyAsk->setDefaultOptions();
+
         $this->easyAsk->userSearch($this->getDefaultCatPath(), '');
 
         return $this->easyAsk->getUrl();
