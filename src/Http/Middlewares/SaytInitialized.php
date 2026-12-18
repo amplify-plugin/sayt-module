@@ -16,10 +16,13 @@ class SaytInitialized
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $key = config('amplify.sayt.catalog_cache_key', 'site_catalog');
+        if (config('amplify.sayt.enabled')) {
 
-        if (!$request->session()->has($key)) {
-            $request->session()->put($key, Sayt::getCurrentCatalog());
+            $key = config('amplify.sayt.catalog_cache_key', 'site_catalog');
+
+            if (!$request->session()->has($key)) {
+                $request->session()->put($key, Sayt::getCurrentCatalog());
+            }
         }
 
         return $next($request);
