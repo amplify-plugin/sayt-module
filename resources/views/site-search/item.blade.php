@@ -5,6 +5,10 @@
                  alt="{{ $product->Product_Name }}">
         </div>
         <div class="product-info">
+            <strong class="product-code" title="{{ $product->Sku_ProductCode ?? $product->Product_Code }}">
+                {{ $product->Sku_ProductCode ?? $product->Product_Code }}
+            </strong>
+            <br>
             <p class="product-title" title="{{ $product->Product_Name }}">
                 {{ $product->Product_Name }}
             </p>
@@ -14,7 +18,7 @@
                         </p>--}}
 
             <span class="product-price" title="{{ $product->Msrp }}">
-                {{ currency_format($product->Msrp->toFloat(), withSymbol: true) }}
+                {{ currency_format($product->Msrp?->toFloat(), withSymbol: true) }}
             </span>
         </div>
     </a>
