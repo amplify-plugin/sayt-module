@@ -94,3 +94,17 @@ if (!function_exists('results_per_page')) {
         return in_array($perPage, $allowed, true) ? $perPage : $default;
     }
 }
+
+if (!function_exists('results_order_by')) {
+    function results_order_by(string $sortBy = '') : string
+    {
+        if (empty($sortBy) && !app()->runningInConsole()) {
+            $sortBy = request('sort_by');
+        }
+
+        return (in_array($sortBy, array_keys(eaResultSortBy()), true))
+            ? $sortBy
+            : config('amplify.sayt.default_sort_by');
+
+    }
+}

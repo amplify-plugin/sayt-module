@@ -52,9 +52,11 @@ class ShopSorting extends BaseComponent
 
         $options = eaResultSortBy();
 
-        $currentSortLabel = $options[request('sort_by', 'Relevance')] ?? 'Relevance';
+        $current = results_order_by();
 
-        return view('sayt::shop-sort-option', compact('extraQuery', 'currentSortLabel'));
+        $currentSortLabel = $options[$current] ?? 'Relevance';
+
+        return view('sayt::shop-sort-option', compact('extraQuery', 'currentSortLabel', 'current'));
     }
 
     public function htmlAttributes(): string

@@ -55,7 +55,7 @@ class ShopPageLength extends BaseComponent
         $extraQuery = [
             $this->pagination->getCurrentSeoPath(),
             'per_page' => results_per_page(),
-            'sort_by' => request('sort_by', ''),
+            'sort_by' => results_order_by(),
             'view' => active_shop_view(),
         ];
 

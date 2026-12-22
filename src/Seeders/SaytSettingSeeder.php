@@ -110,7 +110,20 @@ class SaytSettingSeeder extends Seeder
                     'type' => 'text',
                     'hint' => 'If category or attribute started with restricted characters will not appear on website.',
                 ]
-            ]
+            ],
+            [
+                'option' => 'default_sort_by',
+                'value' => 'Relevance',
+                'type' => 'text',
+                'field' => [
+                    'label' => 'EasyAsk Default Sorting Option',
+                    'name' => 'value',
+                    'type' => 'select_from_array',
+                    'options' => eaResultSortBy(),
+                    'hint' => 'Configure the default sorting option for EasyAsk calls.',
+                ]
+            ],
+
         ];
     }
 }

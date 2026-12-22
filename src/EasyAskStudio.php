@@ -54,7 +54,7 @@ class EasyAskStudio
         $currentPage = $options['page'] ?? null;
         $returnSku = $options['return_skus'] ?? false;
         $groupBy = $options['group_by'] ?? null;
-        $sortBy = $options['sort_by'] ?? null;
+        $sortBy = results_order_by($options['sort_by'] ?? '');
         $attribute = $options['attribute'] ?? null;
         $search = $options['q'] ?? null;
         $inStock = $options['stock'] ?? null;
@@ -89,7 +89,7 @@ class EasyAskStudio
     {
         $resultPerPage = 1;
         $returnSku = $options['return_skus'] ?? false;
-        $sortBy = $options['sort_by'] ?? null;
+        $sortBy = results_order_by($options['sort_by'] ?? '');
 
         $productSearch = trim(config('amplify.sayt.product_search_by_id_prefix'));
         $seoPath = trim("{$seoPath}/-{$productSearch}={$identifier}", '/');
@@ -115,7 +115,7 @@ class EasyAskStudio
     public function marchProducts($zoneKey = null, array $options = []): RemoteResults
     {
         $resultPerPage = $options['per_page'] ?? getPaginationLengths()[0] ?? 12;
-        $sortBy = $options['sort_by'] ?? null;
+        $sortBy = results_order_by($options['sort_by'] ?? '');
 
         $seoPath = "$\$Merchandising:{$zoneKey}";
 
@@ -139,7 +139,7 @@ class EasyAskStudio
             return Category::all()->toArray();
         });
 
-        $sortBy = $options['sort_by'] ?? null;
+        $sortBy = results_order_by($options['sort_by'] ?? '');
 
         $withSubCategory = $options['with_sub_category'] ?? false;
         $subCategoryDepth = $options['sub_category_depth'] ?? 1;
@@ -164,7 +164,7 @@ class EasyAskStudio
      */
     public function storeBrands(?string $seoPath = null, string $attribute = 'Brand', array $options = []): ?AttributeInfo
     {
-        $sortBy = $options['sort_by'] ?? null;
+        $sortBy = results_order_by($options['sort_by'] ?? '');
 
         $productCount = $options['product_count'] ?? false;
 
