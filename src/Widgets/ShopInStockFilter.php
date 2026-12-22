@@ -57,7 +57,7 @@ class ShopInStockFilter extends BaseComponent
         $extraQuery = [
             'view' => active_shop_view(),
             'per_page' => results_per_page(),
-            'sort_by' => request('sort_by', ''),
+            'sort_by' => results_order_by(),
         ];
 
         return view('sayt::shop-in-stock-filter', compact('currentSeoPath', 'checked', 'extraQuery', 'disabled'));

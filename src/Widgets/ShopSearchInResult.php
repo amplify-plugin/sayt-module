@@ -62,7 +62,7 @@ class ShopSearchInResult extends BaseComponent
         $extraQuery = [
             'view' => active_shop_view(),
             'per_page' => results_per_page(),
-            'sort_by' => request('sort_by'),
+            'sort_by' => results_order_by(),
         ];
 
         $seoPath = rtrim(store()->eaProductsData->getCurrentSeoPath());
