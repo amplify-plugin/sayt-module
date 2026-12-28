@@ -51,7 +51,7 @@ class ShopCurrentFilter extends BaseComponent
         $query = [
             'view' => active_shop_view(),
             'per_page' => results_per_page(),
-            'sort_by' => request('sort_by', ''),
+            'sort_by' => results_order_by(),
         ];
 
         array_unshift($query, Str::contains($currentSeoPath, PRODUCT_IN_STOCK_CHEKCED) ? Sayt::getDefaultCatPath() . '/' . PRODUCT_IN_STOCK_CHEKCED : Sayt::getDefaultCatPath());

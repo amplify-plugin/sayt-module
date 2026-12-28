@@ -13,7 +13,7 @@
         </button>
         <div class="dropdown-menu">
             @foreach(eaResultSortBy() as $key => $value)
-                <a class="dropdown-item"
+                <a @class(["dropdown-item", "active disabled" => $current == $key])
                    href="{{ frontendShopURL([...$extraQuery, 'sort_by' => $key])}}">
                     {{ $value }}
                 </a>

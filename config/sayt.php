@@ -18,5 +18,6 @@ return [
     'enabled' => env('EA_ENABLED', true),
 
     //if any result starts with restricted character then it will not show on site.
-    'restricted_characters' => '#_$'
+    'restricted_characters' => '#_$',
+    'default_sort_by' => 'Relevance'
 ];

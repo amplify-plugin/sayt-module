@@ -38,8 +38,9 @@ class Sayt extends \Illuminate\Support\Facades\Facade
 
         $options = \request()->all();
 
-        $options['product_count'] = true;
+        $options['sort_by'] = results_order_by();
 
+        $options['product_count'] = true;
 
         return \Sayt::storeProducts($seoPath, $options);
     }
@@ -74,7 +75,7 @@ class Sayt extends \Illuminate\Support\Facades\Facade
         }
 
         $options = \request()->all();
-
+        $options['sort_by'] = results_order_by();
         $options['with_sub_category'] = true;
 
         return Cache::remember(
